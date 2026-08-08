@@ -1,0 +1,398 @@
+/* Poppins for everything, Pacifico for the wordmark — exactly what the app
+   loads. Weights limited to the five the app actually uses. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Pacifico&display=swap');
+
+:root {
+  /* ── Palette, mirrored from couple-things/constants/theme.ts ──────────────
+     The site was a dark page with eight saturated hues; the app is a white page
+     with one blue family, two partner pastels and a single warm accent. These
+     names are kept from the old scheme so existing components keep resolving,
+     but every VALUE now points at the app.
+     Anything named for a hue it no longer is has a note saying so. */
+
+  /* Blue — the app's only structural colour */
+  --blue-50: #E7F0F8;
+  --blue-100: #F4F8FC;
+  --blue-pale: #C5D9EC;   /* Boring Things card */
+  --blue-strong: #1378D6; /* Fun Things card, and the site's primary action */
+  --blue-hero: #4E7399;   /* full-bleed panels behind white text */
+  --blue-ink: #3F5A75;    /* icons, headings, links */
+
+  /* Partner identity. Decorative only on the web — never as text. */
+  --lilac: #DDD0F5;
+  --lime: #E4EC80;
+
+  /* Urgency, the one warm hue */
+  --orange: #D4783C;
+  --orange-ink: #A85A18;
+
+  /* Legacy aliases. Components still reference these; they now resolve to the
+     app palette so nothing off-theme can leak back in. */
+  --color-blue: var(--blue-strong);
+  --color-purple: var(--blue-ink);
+  --color-pink: var(--blue-hero);
+  --color-orange: var(--orange);
+  --color-yellow: var(--lime);
+  --color-green: var(--blue-pale);
+  --color-magenta: var(--lilac);
+  --color-light-pink: var(--lilac);
+
+  /* Surfaces — light, matching the app's white page and near-white cards */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F4F8FC;
+  --bg-tertiary: #E7F0F8;
+
+  --text-primary: #141414;
+  --text-secondary: #5C5C5C;
+  --text-muted: #A1A1A1;
+
+  --border-color: #E6E6EA;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: #E2E2E8;
+
+  --accent-primary: var(--blue-strong);
+  --accent-secondary: var(--blue-ink);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html,
+#root {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+}
+
+/* Was a three-hue purple→pink→orange gradient. The app has no gradient text
+   anywhere, and a tricolour wordmark is the single loudest thing this site
+   could do. Flat deep blue — the same colour "Couple Things" uses in the app. */
+.gradient-text {
+  color: var(--blue-ink);
+  -webkit-text-fill-color: currentColor;
+}
+
+/* The wordmark. Pacifico, matching the app name and the Things/Balance titles.
+   Needs a generous line-height or its descenders clip — same caveat as the app. */
+.logo-text,
+.wordmark {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--blue-ink);
+}
+
+/* Hide Scrollbar Utility */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Base button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+
+/* Flat, not a gradient. White on #1378D6 is 4.48:1, so the label holds — the
+   pastel the app uses for in-app buttons would only reach 2.5:1 here, which is
+   fine behind a dark label in the app but not for a white one on a hero. */
+.btn-primary {
+  background: var(--blue-strong);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(19, 120, 214, 0.28);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(19, 120, 214, 0.38);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Was a white overlay, invisible on a light page. */
+.btn-secondary:hover {
+  background: var(--bg-tertiary);
+}
+
+/* Keyframes */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Section styling */
+section {
+  padding: 80px 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Responsive Typography & Layout Classes */
+.hero-title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
+
+.subtitle-large {
+  font-size: 1.6rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+.subtitle-regular {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Base class for mobile targeting */
+.mobile-otter {}
+
+/* Waitlist Form Base Styles */
+.mobile-waitlist-input {
+  padding: 16px 24px;
+  font-size: 1rem;
+}
+
+.mobile-waitlist-btn {
+  padding: 0 24px;
+  font-size: 1rem;
+}
+
+.mobile-btn-icon {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+
+  /* Main top title "Live in harmony. Grow together." */
+  .hero-title {
+    font-size: 2rem !important;
+  }
+
+  /* Section headings like "The Invisible Load" and "The Solution" */
+  .section-title {
+    font-size: 2rem !important;
+  }
+
+  /* Paragraph text font sizes across the website */
+  .subtitle-large {
+    font-size: 1.1rem !important;
+  }
+
+  .subtitle-regular {
+    font-size: 1rem !important;
+  }
+
+  /* Scales the Interactive Jars graphic. Lower the scale to make it smaller (e.g. 0.5) */
+  .mobile-scale-jars {
+    transform: scale(0.6);
+    transform-origin: top center;
+    margin-bottom: -100px;
+    /* Adjust this to pull content up or push it down */
+  }
+
+  .mobile-otter {
+    width: 80px !important;
+  }
+
+  .otter-top-left {
+    top: 0% !important;
+    left: 0% !important;
+  }
+
+  .otter-top-right {
+    top: 0% !important;
+    right: 0% !important;
+  }
+
+  .otter-bottom-left {
+    top: auto !important;
+    bottom: 10% !important;
+    left: 2% !important;
+  }
+
+  .otter-bottom-right {
+    top: auto !important;
+    bottom: 12% !important;
+    right: 2% !important;
+  }
+
+  /* High Density Mobile Utilities */
+
+  /* The Otter Logo at the very top */
+  .logo-img {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  /* The "Couple Things" text next to the logo. No negative tracking — Pacifico
+     is a joined script and squeezing it collides the letterforms. */
+  .logo-text {
+    font-size: 1.9rem !important;
+    margin-left: -16px !important;
+  }
+
+  /* Forces the Anecdotes (Invisible Load) into a 2x2 grid */
+  .mobile-2x2-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Padding inside the Anecdote cards */
+  .mobile-anecdote-card {
+    padding: 15px !important;
+    height: 210px !important;
+  }
+
+  /* The actual quote text size inside Anecdotes */
+  .mobile-anecdote-quote {
+    font-size: 0.85rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* The author name text size inside Anecdotes */
+  .mobile-anecdote-author {
+    font-size: 0.7rem !important;
+  }
+
+  /* Horizontal Scroll Utilities (For the swiping carousels) */
+  .horizontal-scroll-container {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 10px !important;
+    scroll-snap-type: x mandatory;
+    justify-content: flex-start !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* This controls how wide the swipable cards are. Increase it if they are too small! */
+  .horizontal-scroll-container>* {
+    flex: 0 0 auto !important;
+    width: 250px !important;
+    /* Fixed width for cards so they don't squish */
+    scroll-snap-align: center;
+  }
+
+  /* Reduce height of The Solution cards */
+  .mobile-solution-card {
+    padding: 20px !important;
+  }
+
+  .mobile-solution-card img {
+    width: 100px !important;
+    height: 100px !important;
+    margin-bottom: 0px !important;
+  }
+
+  .mobile-solution-card h3 {
+    font-size: 1.4rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .mobile-solution-card p {
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Maintain iPhone aspect ratio for screenshots on mobile */
+  .mobile-screenshot-card {
+    height: 364px !important;
+    width: 168px !important;
+  }
+
+  /* Shrink Waitlist Button and Input on mobile */
+  .mobile-waitlist-input {
+    padding: 12px 16px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .mobile-waitlist-btn {
+    padding: 0 12px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .mobile-btn-icon {
+    display: none !important;
+    /* Hide the arrow icon on mobile to save space */
+  }
+}

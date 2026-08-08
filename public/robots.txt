@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://couplethings.productivitygenius.app/sitemap.xml
