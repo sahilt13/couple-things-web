@@ -1,5 +1,6 @@
 import React from 'react';
 import BetaForm from './BetaForm';
+import StoreLinks from './StoreLinks';
 
 const CallToAction = () => {
   return (
@@ -26,6 +27,11 @@ const CallToAction = () => {
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <BetaForm />
       </div>
+
+      {/* Below the form, not above it. The waitlist is still the primary ask
+          while the apps are new — these are for people who would rather just
+          install it now. */}
+      <StoreLinks />
     </section>
   );
 };
