@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
+import { sendWelcomeEmail } from './_email';
 
 // Simple in-memory rate limiter
 const rateLimitMap = new Map<string, { count: number; timestamp: number }>();
@@ -85,6 +86,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         throw error;
       }
     }
+
+    // The welcome email.
+    //
+    // Deliberately AFTER the insert and deliberately not awaited into the
+    // response contract: if Resend is down, the signup still succeeded and the
+    // address is stored. Failing the request would lose the signup to fix a
+    // missing email, which is the wrong way round.
+    //
+    // Note this fires on duplicate signups too (the 23505 path above is
+    // swallowed). That is intentional — someone re-entering their address has
+    // almost always lost the first email.
+    await sendWelcomeEmail(email.trim().toLowerCase());
 
     res.status(200).json({ success: true, message: 'Joined beta successfully!' });
   } catch (error: any) {
