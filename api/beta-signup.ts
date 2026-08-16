@@ -33,6 +33,22 @@ const IOS_URL = 'https://testflight.apple.com/join/PanxPahf';
 const BUTTON = (href: string, label: string) =>
   `<a href="${href}" style="display:inline-block;background:#1378D6;color:#FFFFFF;text-decoration:none;padding:12px 28px;border-radius:999px;font-weight:600;margin:8px 8px 8px 0">${label}</a>`;
 
+// An absolute URL — email has no notion of a site root, so a relative path
+// resolves to nothing. Served from the site itself, which is why the
+// couplethings subdomain needed to resolve before this was worth adding.
+//
+// `width` and `height` are set as ATTRIBUTES as well as in the style: Outlook
+// ignores CSS sizing on images and would otherwise render this at its native
+// 1600px. Most clients block remote images by default, so the alt text has to
+// stand in for it rather than describe it.
+const LOGO = `
+<div style="text-align:center;margin:0 0 24px">
+  <img src="https://couplethings.productivitygenius.app/images/logo.png"
+       alt="Couple Things"
+       width="72" height="72"
+       style="width:72px;height:72px;border-radius:16px;display:inline-block" />
+</div>`;
+
 /**
  * Welcomes a new waitlist signup.
  *
@@ -54,7 +70,7 @@ export async function sendWelcomeEmail(to: string): Promise<void> {
 
   const html = `
 <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#141414;line-height:1.65;font-size:15px">
-
+${LOGO}
   <p style="margin:0 0 16px">Hey there! 👋</p>
 
   <p style="margin:0 0 16px">
@@ -198,14 +214,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  // TEMPORARY DIAGNOSTIC — remove once the production failure is understood.
-  //
-  // Tracks how far the handler got, and is returned in the error body so it can
-  // be read from the browser instead of the Vercel log viewer. A stage name is
-  // a location, not a message: no exception text, no values, no credentials —
-  // so this does not undo A3 (raw `error.message` must never reach the client).
-  let stage = 'start';
-
   try {
     // Takes the first candidate that is actually an HTTPS URL.
     //
@@ -258,22 +266,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         `SUPABASE_SERVICE_ROLE_KEY=${supabaseKey ? 'set' : 'unset'}`
       );
 
-      res.status(500).json({
-        error: 'Signup is temporarily unavailable. Please try again later.',
-        stage: 'config',
-        // Shapes only — lengths and schemes, never values. Safe to surface,
-        // and it is the whole point of being able to debug from the browser
-        // rather than from the Vercel log viewer.
-        shape,
-        keySet: Boolean(supabaseKey),
-      });
+      res.status(500).json({ error: 'Signup is temporarily unavailable. Please try again later.' });
       return;
     }
 
-    stage = 'client';
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    stage = 'insert';
     const { error } = await supabase
       .from('beta_signups')
       .insert([{ email }]);
@@ -281,11 +279,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (error) {
       // Ignore unique constraint violation if they already signed up
       if (error.code !== '23505') {
-        // The Postgres error CODE is safe to surface — it is a five-character
-        // classification like 42501 (insufficient privilege, i.e. RLS) or
-        // 42P01 (table missing). It carries no data and it is the difference
-        // between guessing and knowing.
-        (error as any).__stage = 'insert';
         throw error;
       }
     }
@@ -300,13 +293,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Note this fires on duplicate signups too (the 23505 path above is
     // swallowed). That is intentional — someone re-entering their address has
     // almost always lost the first email.
-    stage = 'email';
     await sendWelcomeEmail(email.trim().toLowerCase());
 
-    stage = 'done';
     res.status(200).json({ success: true, message: 'Joined beta successfully!' });
   } catch (error: any) {
-    console.error(`Error saving beta signup [stage=${stage}]:`, error);
+    console.error('Error saving beta signup:', error);
     // If the DB is not connected locally, pretend it worked so the frontend can
     // still be exercised in development.
     if (process.env.VERCEL_ENV !== 'production' && !process.env.SUPABASE_URL) {
@@ -314,12 +305,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       res.status(200).json({ success: true, message: 'Joined beta successfully! (Mocked)' });
       return;
     }
-    // Never echo the raw error to the client (A3). `stage` is a location and
-    // `code` is a Postgres error class — neither carries data or credentials.
-    res.status(500).json({
-      error: 'Could not save your signup. Please try again.',
-      stage: error?.__stage ?? stage,
-      code: typeof error?.code === 'string' ? error.code : undefined,
-    });
+    // Never echo the raw error to the client (A3).
+    res.status(500).json({ error: 'Could not save your signup. Please try again.' });
   }
 }
