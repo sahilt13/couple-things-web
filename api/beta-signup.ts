@@ -1,6 +1,19 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
-import { sendWelcomeEmail } from './_email';
+// From a top-level `lib/`, not from inside `api/`.
+//
+// It started life as `api/_email.ts` — Vercel does not route files whose names
+// begin with an underscore, so that looked like the tidy place for a helper.
+// The deployed function then crashed before it could respond: a 500 with no
+// JSON body at all, which is what a module failing at load looks like from the
+// browser. Locally under `vercel dev` it resolved fine, so the difference is
+// the production bundling step.
+//
+// `couple-things-api` has been doing it this way since the start — `api/*.ts`
+// importing `../lib/*` — and that deploys and runs, so this follows the shape
+// already proven in production rather than a second guess at the underscore
+// convention.
+import { sendWelcomeEmail } from '../lib/email';
 
 // Simple in-memory rate limiter
 const rateLimitMap = new Map<string, { count: number; timestamp: number }>();

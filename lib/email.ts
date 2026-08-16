@@ -1,7 +1,10 @@
 // Couple Things — Website transactional email
 //
-// Underscore-prefixed so Vercel does not expose it as a route. Files in `api/`
-// become endpoints; this is a helper, not one.
+// Lives OUTSIDE `api/` deliberately. It was `api/_email.ts` first, on the basis
+// that Vercel does not route underscore-prefixed files — which is true, but the
+// deployed function then crashed at load and returned a 500 with no body.
+// Helpers belong in a top-level `lib/`, which is what couple-things-api does
+// and what demonstrably deploys.
 //
 // Required Vercel env var:
 //   RESEND_API_KEY   from the Resend dashboard (KEEP SECRET)
