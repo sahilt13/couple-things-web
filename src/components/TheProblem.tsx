@@ -44,7 +44,7 @@ const TheProblem = () => {
         </p>
 
         <p className="subtitle-regular" style={{ marginBottom: '64px', textAlign: 'center' }}>
-          When couples argue, it’s rarely just about the dishes. It’s about feeling seen and valued for the immense behind-the-scenes effort you put into building a life together. We built Couple Things so you can finally put that administrative burden down. It’s a dedicated space to get organized, communicate openly, and tackle life collaboratively.
+          When couples argue, it’s rarely just about the dishes. It’s about feeling seen and valued for the immense behind-the-scenes effort you put into building a life together. We built Weave so you can finally put that administrative burden down. It’s a dedicated space to get organized, communicate openly, and tackle life collaboratively.
         </p>
 
         <div className="horizontal-scroll-container" style={{

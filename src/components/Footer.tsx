@@ -15,7 +15,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigatePrivacy, onNavigateTerms }) =
       color: 'var(--text-muted)'
     }}>
       <p style={{ fontSize: '0.9rem', marginBottom: '12px' }}>
-        © {new Date().getFullYear()} CoupleThings by Productivity Genius. All rights reserved.
+        © {new Date().getFullYear()} Weave by Productivity Genius. All rights reserved.
       </p>
       <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '12px', fontSize: '0.85rem' }}>
         <a 

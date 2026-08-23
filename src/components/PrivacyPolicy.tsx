@@ -13,13 +13,13 @@ const PrivacyPolicy: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
           className="btn btn-secondary"
           style={{ padding: '8px 16px', fontSize: '0.9rem', marginBottom: '24px', cursor: 'pointer' }}
         >
-          ← Back to CoupleThings
+          ← Back to Weave
         </button>
         <h1 style={{ fontSize: '2.8rem', fontWeight: 800, marginBottom: '8px' }} className="gradient-text">
           Privacy Policy
         </h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-          <strong>Effective Date:</strong> July 29, 2026 | <strong>App:</strong> CoupleThings: Life Planner | <strong>Provider:</strong> Productivity Genius
+          <strong>Effective Date:</strong> July 29, 2026 | <strong>App:</strong> Weave: Shared Life Planner (formerly CoupleThings: Life Planner) | <strong>Provider:</strong> Productivity Genius
         </p>
       </div>
 
@@ -29,7 +29,7 @@ const PrivacyPolicy: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
             1. Overview & Our Commitment
           </h2>
           <p>
-            At <strong>Productivity Genius</strong> ("we", "us", "our"), we respect your privacy and are committed to protecting the personal data of couples using <strong>CoupleThings: Life Planner</strong> ("the App"). This Privacy Policy explains what information we collect, how it is used, how it is stored, and your rights regarding your data.
+            At <strong>Productivity Genius</strong> ("we", "us", "our"), we respect your privacy and are committed to protecting the personal data of couples using <strong>Weave: Shared Life Planner</strong> ("the App"). This Privacy Policy explains what information we collect, how it is used, how it is stored, and your rights regarding your data.
           </p>
         </section>
 
@@ -82,7 +82,7 @@ const PrivacyPolicy: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
             You maintain complete ownership of your household data. You can delete your account and remove all stored household tasks, mood logs, and profile records at any time:
           </p>
           <ul style={{ paddingLeft: '24px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <li><strong>In-App Deletion:</strong> Go to <em>Account Settings ➔ Delete Account</em> within CoupleThings.</li>
+            <li><strong>In-App Deletion:</strong> Go to <em>Account Settings ➔ Delete Account</em> within Weave.</li>
             <li><strong>Manual Request:</strong> Email us at <a href="mailto:privacy@productivitygenius.app" style={{ color: 'var(--color-purple)' }}>privacy@productivitygenius.app</a> and we will purge your records within 30 days.</li>
           </ul>
         </section>
@@ -95,7 +95,7 @@ const PrivacyPolicy: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
             All network communication is transmitted via HTTPS / TLS encryption. Local client storage is secured using OS-level keychains (SecureStore and MMKV).
           </p>
           <p>
-            CoupleThings is intended for cohabiting couples and adults over 17. We do not knowingly collect personal data from children under 13.
+            Weave is intended for cohabiting couples and adults over 17. We do not knowingly collect personal data from children under 13.
           </p>
         </section>
 
@@ -109,7 +109,7 @@ const PrivacyPolicy: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
           <p style={{ marginTop: '8px' }}>
             <strong>Productivity Genius</strong><br />
             Email: <a href="mailto:privacy@productivitygenius.app" style={{ color: 'var(--color-purple)' }}>privacy@productivitygenius.app</a> / <a href="mailto:support@productivitygenius.app" style={{ color: 'var(--color-purple)' }}>support@productivitygenius.app</a><br />
-            Website: <a href="https://couplethings.productivitygenius.app" style={{ color: 'var(--color-purple)' }}>couplethings.productivitygenius.app</a>
+            Website: <a href="https://weave.productivitygenius.app" style={{ color: 'var(--color-purple)' }}>weave.productivitygenius.app</a>
           </p>
         </section>
       </div>

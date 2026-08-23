@@ -40,7 +40,7 @@ const HeroSection = () => {
           Moving in together is amazing... right up until you have to coordinate holiday flights, split the internet bill, and remember who was supposed to book the dinner reservation.
         </p>
         <p className="subtitle-regular" style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-          Couple Things is the ultimate app for modern partners to share the mental load of life. Manage everything from daily chores to epic vacations, track your moods, and visibly celebrate your everyday wins—without the nagging.
+          Weave is the ultimate app for modern partners to share the mental load of life. Manage everything from daily chores to epic vacations, track your moods, and visibly celebrate your everyday wins—without the nagging.
         </p>
       </div>
 

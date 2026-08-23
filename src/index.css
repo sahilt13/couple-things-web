@@ -84,7 +84,7 @@ html,
 
 /* Was a three-hue purple→pink→orange gradient. The app has no gradient text
    anywhere, and a tricolour wordmark is the single loudest thing this site
-   could do. Flat deep blue — the same colour "Couple Things" uses in the app. */
+   could do. Flat deep blue — Weave Blue, the same colour the app and the mark use. */
 .gradient-text {
   color: var(--blue-ink);
   -webkit-text-fill-color: currentColor;
@@ -304,7 +304,7 @@ section {
     height: 100px !important;
   }
 
-  /* The "Couple Things" text next to the logo. No negative tracking — Pacifico
+  /* The "weave" wordmark next to the mark. No negative tracking — Pacifico
      is a joined script and squeezing it collides the letterforms. */
   .logo-text {
     font-size: 1.9rem !important;

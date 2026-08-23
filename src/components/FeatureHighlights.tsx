@@ -7,7 +7,7 @@ const FeatureHighlights = () => {
       <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '16px' }}>What makes it work</h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '600px', margin: '0 auto' }}>
-          Couple Things isn't just a todo list. It's designed specifically to balance the load and foster appreciation.
+          Weave isn't just a todo list. It's designed specifically to balance the load and foster appreciation.
         </p>
       </div>
 

@@ -18,7 +18,14 @@ import { createClient } from '@supabase/supabase-js';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 
-const FROM = 'Couple Things <hello@couplethings.productivitygenius.app>';
+// Display name is Weave; the ADDRESS deliberately stays on the couplethings
+// subdomain. That is where the verified SPF, DKIM and DMARC records live, and
+// moving the sending address to weave. resets that reputation to zero. Change
+// it only after the new subdomain is verified in Resend — and expect a couple
+// of weeks of warming before deliverability recovers.
+//
+// Must stay identical to `FROM` in couple-things-api/lib/email.ts.
+const FROM = 'Weave <hello@couplethings.productivitygenius.app>';
 const REPLY_TO = 'support@productivitygenius.app';
 
 // The normal store listing URL — how closed testing works: a tester on the list
@@ -35,7 +42,7 @@ const BUTTON = (href: string, label: string) =>
 
 // An absolute URL — email has no notion of a site root, so a relative path
 // resolves to nothing. Served from the site itself, which is why the
-// couplethings subdomain needed to resolve before this was worth adding.
+// weave subdomain needed to resolve before this was worth adding.
 //
 // `width` and `height` are set as ATTRIBUTES as well as in the style: Outlook
 // ignores CSS sizing on images and would otherwise render this at its native
@@ -43,8 +50,8 @@ const BUTTON = (href: string, label: string) =>
 // stand in for it rather than describe it.
 const LOGO = `
 <div style="text-align:center;margin:0 0 24px">
-  <img src="https://couplethings.productivitygenius.app/images/logo.png"
-       alt="Couple Things"
+  <img src="https://weave.productivitygenius.app/images/weave-icon.png"
+       alt="Weave"
        width="72" height="72"
        style="width:72px;height:72px;border-radius:16px;display:inline-block" />
 </div>`;
@@ -81,11 +88,11 @@ ${LOGO}
 
   <p style="margin:0 0 16px">
     Welcome to the exclusive, highly unpolished, but very much loved
-    <strong>Couple Things: Life Planner</strong> beta! 🥂
+    <strong>Weave: Shared Life Planner</strong> beta! 🥂
   </p>
 
   <p style="margin:0 0 16px">
-    We built Couple Things because managing a life together shouldn't feel like
+    We built Weave because managing a life together shouldn't feel like
     a corporate chore. Between trying to remember who bought the groceries last,
     whose turn it is to plan date night, and keeping track of all the tiny,
     beautiful moments in between—We wanted a single place that just... got it.
@@ -107,7 +114,7 @@ ${LOGO}
   <p style="margin:0 0 12px"><strong>Here's how to get started:</strong></p>
   <ol style="margin:0 0 20px;padding-left:20px">
     <li style="margin-bottom:6px">Download TestFlight from the App Store (it's Apple's official app for betas).</li>
-    <li style="margin-bottom:6px">Tap the link below on your phone to install Couple Things.</li>
+    <li style="margin-bottom:6px">Tap the link below on your phone to install Weave.</li>
     <li>Invite your partner, and start exploring!</li>
   </ol>
 
@@ -129,7 +136,7 @@ ${LOGO}
 
   <p style="margin:0 0 4px">Cheers (and happy planning!),</p>
   <p style="margin:0 0 2px"><strong>Nikki &amp; Sahil</strong></p>
-  <p style="margin:0;color:#5C5C5C;font-size:13px">Creators, Couple Things</p>
+  <p style="margin:0;color:#5C5C5C;font-size:13px">Creators, Weave</p>
 </div>`;
 
   try {
@@ -143,7 +150,7 @@ ${LOGO}
         from: FROM,
         to: [to],
         reply_to: REPLY_TO,
-        subject: 'Welcome to the Couple Things beta 🥂',
+        subject: 'Welcome to the Weave beta 🥂',
         html,
       }),
     });

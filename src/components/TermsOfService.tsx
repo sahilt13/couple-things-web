@@ -13,13 +13,13 @@ const TermsOfService: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
           className="btn btn-secondary"
           style={{ padding: '8px 16px', fontSize: '0.9rem', marginBottom: '24px', cursor: 'pointer' }}
         >
-          ← Back to CoupleThings
+          ← Back to Weave
         </button>
         <h1 style={{ fontSize: '2.8rem', fontWeight: 800, marginBottom: '8px' }} className="gradient-text">
           Terms of Service
         </h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-          <strong>Effective Date:</strong> July 29, 2026 | <strong>App:</strong> CoupleThings: Life Planner | <strong>Provider:</strong> Productivity Genius
+          <strong>Effective Date:</strong> July 29, 2026 | <strong>App:</strong> Weave: Shared Life Planner (formerly CoupleThings: Life Planner) | <strong>Provider:</strong> Productivity Genius
         </p>
       </div>
 
@@ -29,7 +29,7 @@ const TermsOfService: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
             1. Agreement to Terms
           </h2>
           <p>
-            By downloading, accessing, or using <strong>CoupleThings: Life Planner</strong> ("the App"), provided by <strong>Productivity Genius</strong> ("we", "us", "our"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the App.
+            By downloading, accessing, or using <strong>Weave: Shared Life Planner</strong> ("the App"), provided by <strong>Productivity Genius</strong> ("we", "us", "our"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the App.
           </p>
         </section>
 
@@ -38,7 +38,7 @@ const TermsOfService: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
             2. Purpose of the Service & User Conduct
           </h2>
           <p style={{ marginBottom: '12px' }}>
-            CoupleThings is a mobile life planning and invisible labor tracking application designed for cohabiting couples to foster appreciation, coordinate household tasks, and log emotional wellbeing.
+            Weave is a mobile life planning and invisible labor tracking application designed for cohabiting couples to foster appreciation, coordinate household tasks, and log emotional wellbeing.
           </p>
           <ul style={{ paddingLeft: '24px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <li>You agree to use the App in good faith for personal household coordination.</li>
@@ -64,7 +64,7 @@ const TermsOfService: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
             4. Intellectual Property
           </h2>
           <p>
-            All original content, graphics, otter brand mascots, physics animations, UI design, trademarks, and code comprising CoupleThings are the exclusive property of Productivity Genius. You are granted a limited, non-exclusive, non-transferable license to use the App for personal, non-commercial purposes.
+            All original content, graphics, otter brand mascots, physics animations, UI design, trademarks, and code comprising Weave are the exclusive property of Productivity Genius. You are granted a limited, non-exclusive, non-transferable license to use the App for personal, non-commercial purposes.
           </p>
         </section>
 
@@ -99,7 +99,7 @@ const TermsOfService: React.FC<LegalPageProps> = ({ onNavigateHome }) => {
           <p style={{ marginTop: '8px' }}>
             <strong>Productivity Genius</strong><br />
             Email: <a href="mailto:support@productivitygenius.app" style={{ color: 'var(--color-purple)' }}>support@productivitygenius.app</a><br />
-            Website: <a href="https://couplethings.productivitygenius.app" style={{ color: 'var(--color-purple)' }}>couplethings.productivitygenius.app</a>
+            Website: <a href="https://weave.productivitygenius.app" style={{ color: 'var(--color-purple)' }}>weave.productivitygenius.app</a>
           </p>
         </section>
       </div>

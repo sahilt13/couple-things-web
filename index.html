@@ -2,34 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- The otter logo, not the Vite/Vercel default. Served straight from
-         public/images so there is one copy of the artwork rather than a
-         separate favicon file that drifts out of sync with it. -->
-    <link rel="icon" type="image/png" href="/images/logo.png" />
-    <link rel="apple-touch-icon" href="/images/logo.png" />
+    <!-- Weave mark on white. Sized variants rather than one large PNG: a
+         browser tab renders at 16-32px, and a downscaled 512 turns the thin
+         strands to mush. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Primary Meta Tags -->
-    <title>CoupleThings: Life Planner for Couples | Productivity Genius</title>
-    <meta name="title" content="CoupleThings: Life Planner for Couples | Productivity Genius" />
-    <meta name="description" content="Track invisible mental load, coordinate household tasks, and stay otterly in love with AI weekly check-ins and non-competitive household planning for couples." />
-    <meta name="keywords" content="couple app, relationship planner, shared to do list, invisible labor, mental load tracker, couples organizer, household tasks" />
+    <!-- All URLs point at the weave subdomain, live since 20 Aug 2026.
+         The canonical tag matters most here: the old couplethings host still
+         resolves, so without it search engines would see two domains serving
+         the same site and split the ranking between them. -->
+    <title>Weave: Shared Life Planner for Couples | Productivity Genius</title>
+    <meta name="title" content="Weave: Shared Life Planner for Couples | Productivity Genius" />
+    <meta name="description" content="Weave makes the mental load visible. Track who remembers as well as who does, coordinate household tasks, and get an AI weekly check-in that helps both partners feel seen." />
+    <meta name="keywords" content="mental load, chore app for couples, shared to do list for couples, household chores couples, invisible labor, couples planner, who does more chores" />
     <meta name="author" content="Productivity Genius" />
-    <link rel="canonical" href="https://couplethings.productivitygenius.app/" />
+    <link rel="canonical" href="https://weave.productivitygenius.app/" />
 
     <!-- Open Graph / Facebook / WhatsApp / iMessage Previews -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://couplethings.productivitygenius.app/" />
-    <meta property="og:title" content="CoupleThings: Life Planner for Couples" />
-    <meta property="og:description" content="Track invisible mental load, coordinate household tasks, and stay otterly in love." />
-    <meta property="og:image" content="https://couplethings.productivitygenius.app/images/logo.png" />
+    <meta property="og:url" content="https://weave.productivitygenius.app/" />
+    <meta property="og:title" content="Weave: Shared Life Planner for Couples" />
+    <meta property="og:description" content="The mental load, finally shared. Track who remembers as well as who does." />
+    <meta property="og:image" content="https://weave.productivitygenius.app/images/weave-icon.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://couplethings.productivitygenius.app/" />
-    <meta property="twitter:title" content="CoupleThings: Life Planner for Couples" />
-    <meta property="twitter:description" content="Track invisible mental load, coordinate household tasks, and stay otterly in love." />
-    <meta property="twitter:image" content="https://couplethings.productivitygenius.app/images/logo.png" />
+    <meta property="twitter:url" content="https://weave.productivitygenius.app/" />
+    <meta property="twitter:title" content="Weave: Shared Life Planner for Couples" />
+    <meta property="twitter:description" content="The mental load, finally shared. Track who remembers as well as who does." />
+    <meta property="twitter:image" content="https://weave.productivitygenius.app/images/weave-icon.png" />
   </head>
   <body>
     <div id="root"></div>
