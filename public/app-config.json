@@ -1,0 +1,5 @@
+{
+  "_comment": "Remote kill switch for old Weave builds. The app fetches this on every launch and blocks itself if its native build number is BELOW minimumBuild. Raising this number forces an update; it cannot be undone for anyone who has already been blocked and updated, so raise it only when an old build genuinely must stop running - a backend migration, a data-corrupting bug, a retired endpoint. Deployed with the website rather than stored in InstantDB on purpose: a kill switch must not depend on the system it may need to switch away from.",
+  "minimumBuild": 0,
+  "message": null
+}
